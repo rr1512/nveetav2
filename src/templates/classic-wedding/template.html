@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Undangan Pernikahan - {{bride_nickname}} & {{groom_nickname}}</title>
+    <meta name="event-date" content="{{main_event.date}}">
+    <meta name="event-time" content="{{main_event.start_time}}">
+    <meta name="event-title" content="{{main_event.title}}">
+    <link rel="stylesheet" href="/templates/classic-wedding/style.css">
+    <script src="/assets/js/countdown.js"></script>
+    <script src="/assets/js/gallery.js"></script>
+    <script src="/assets/js/lightbox.js"></script>
+    <script src="/assets/js/rsvp.js"></script>
+    <script src="/assets/js/backsound.js"></script>
+</head>
+<body>
+    <div class="invitation-wrapper">
+    <div class="invitation-card">
+
+        {{#if music_url}}
+        <div class="music-player">
+            <audio id="wedding-music" loop preload="none">
+                <source src="{{music_url}}" type="audio/mpeg">
+                Browser Anda tidak mendukung pemutaran audio.
+            </audio>
+            <button id="music-toggle" class="music-button" onclick="toggleMusic()">
+                🔊
+            </button>
+        </div>
+        {{/if}}
+
+        <div class="header {{#if customization.header_background}}has-custom-bg{{/if}}">
+            {{#if customization.header_background}}
+            <div style="background-image: url({{customization.header_background}}); position: absolute; top: 0; left: 0; right: 0; bottom: 0;"></div>
+            <div style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.3);"></div>
+            {{/if}}
+            <div {{#if customization.header_background}}style="position: relative; z-index: 2;"{{/if}}>
+            <h1>Undangan Pernikahan</h1>
+            <p>Detail Mempelai</p>
+                {{#if main_event}}
+                <div style="margin-top: 15px; padding: 10px 20px; background: rgba(255,255,255,0.9); border-radius: 25px; display: inline-block;">
+                    <p style="margin: 0; font-size: 0.9rem; font-weight: 500; color: #333;">
+                        📅 {{main_event.title}} - {{main_event.date_display}} | 🕐 {{main_event.time_display}}
+                    </p>
+                </div>
+                {{/if}}
+            </div>
+        </div>
+
+        <!-- Countdown Section - Using Main Event -->
+        {{#if main_event}}
+        <div class="countdown-section" style="text-align: center; margin: 20px 0; padding: 20px; background: linear-gradient(45deg, #667eea 0%, #764ba2 100%); color: white; border-radius: 15px; box-shadow: 0 8px 25px rgba(0,0,0,0.2);">
+            <h2 style="margin-bottom: 15px; font-size: 1.5rem;">⏰ Hitung Mundur</h2>
+            <div class="countdown-timer" id="countdown-timer" style="font-size: 2rem; font-weight: bold; margin: 15px 0;">
+                <!-- Countdown will be populated by JavaScript -->
+                <div style="display: inline-flex; gap: 15px;">
+                    <div style="text-align: center;">
+                        <span id="days" style="display: block; font-size: 2.5rem;">00</span>
+                        <small>Hari</small>
+                    </div>
+                    <div style="text-align: center;">
+                        <span id="hours" style="display: block; font-size: 2.5rem;">00</span>
+                        <small>Jam</small>
+                    </div>
+                    <div style="text-align: center;">
+                        <span id="minutes" style="display: block; font-size: 2.5rem;">00</span>
+                        <small>Menit</small>
+                    </div>
+                    <div style="text-align: center;">
+                        <span id="seconds" style="display: block; font-size: 2.5rem;">00</span>
+                        <small>Detik</small>
+                    </div>
+                </div>
+            </div>
+            <p style="margin-top: 10px; opacity: 0.9;">
+                Menuju {{main_event.title}} - {{main_event.date_display}}
+            </p>
+        </div>
+
+        <!-- Initialize main event data for countdown -->
+        {{#if main_event}}
+        <script>
+            // Set main event data globally for countdown script
+            window.mainEventData = {
+                date: '{{main_event.date}}',
+                start_time: '{{main_event.start_time}}',
+                title: '{{main_event.title}}'
+            };
+        </script>
+        {{/if}}
+
+        <!-- Initialize guest data for RSVP -->
+        {{#if guest}}
+        <script>
+            // Set guest data globally for RSVP script
+            window.originalGuestName = '{{guest.name}}';
+        </script>
+        {{/if}}
+        {{/if}}
+
+        <!-- Guest Banner - Show if accessed via guest link -->
+        {{#if guest}}
+        <div class="guest-banner" id="guest-banner">
+            <div>
+                🎉 Selamat datang <strong>{{guest.name}}</strong>!
+                {{#if guest.category}}
+                {{#eq guest.category "keluarga"}} 👨‍👩‍👧‍👦{{/eq}}
+                {{#eq guest.category "teman"}} 👥{{/eq}}
+                {{#eq guest.category "kerja"}} 💼{{/eq}}
+                {{#eq guest.category "general"}} 🎯{{/eq}}
+                {{/if}}
+                {{#if guest.address}}
+                <br><small>📍 {{guest.address}}</small>
+                {{/if}}
+                <br>
+                <small>Undangan khusus untuk Anda</small>
+            </div>
+            <button class="close-btn" onclick="document.getElementById('guest-banner').style.display='none'">×</button>
+        </div>
+        {{/if}}
+
+        <div class="content">
+            <!-- Opening Message -->
+           
+            <div class="opening-message" style="margin: 20px 0; padding: 20px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border-radius: 15px; text-align: center;">
+                <p style="font-size: 1.1rem; line-height: 1.6; margin: 0; font-style: italic;">
+                    {{customization.opening_message "test ini adalah kata pembuka"}}
+                </p>
+            </div>
+        
+
+            <!-- Bride-Groom Information -->
+            <div class="bride-groom-section" style="margin: 20px 0; padding: 20px; background: #f9f9f9; border-radius: 10px;">
+                <h2 style="text-align: center; color: #333; margin-bottom: 20px;">{{customization.bride_groom_title "Detail Mempelai"}}</h2>
+
+            <!-- Decorative Images -->
+            {{#if customization.decorative_flower}}
+            <div style="text-align: center; margin-bottom: 30px;">
+                <img src="{{customization.decorative_flower}}" alt="Bunga Dekoratif" style="max-width: 150px; height: auto; opacity: 0.8;" />
+            </div>
+            {{/if}}
+
+
+
+                <!-- Bride Information -->
+                <div class="bride-info" style="margin-bottom: 30px;">
+                    <h3 style="color: #e91e63; border-bottom: 2px solid #e91e63; padding-bottom: 5px;">Pengantin Wanita</h3>
+
+                    <!-- Bride Photo -->
+                    {{#if bride_photo}}
+                    <div style="text-align: center; margin-bottom: 20px;">
+                        <img src="{{bride_photo}}" alt="Foto {{bride_nickname}}" style="width: 200px; height: 200px; object-fit: cover; border-radius: 50%; border: 4px solid #e91e63; box-shadow: 0 4px 15px rgba(233, 30, 99, 0.3);" />
+                    </div>
+                    {{/if}}
+
+                    <div style="margin-left: 20px;">
+                        <p><strong>Nama Panggilan:</strong> {{bride_nickname}}</p>
+                        <p><strong>Nama Lengkap:</strong> {{bride_full_name}}</p>
+                        <p><strong>Nama Orangtua:</strong> {{bride_parents}}</p>
+                        {{#if bride_instagram}}
+                        <p><strong>Instagram:</strong> {{bride_instagram}}</p>
+                        {{/if}}
+                        {{#if bride_facebook}}
+                        <p><strong>Facebook:</strong> {{bride_facebook}}</p>
+                        {{/if}}
+                        {{#if bride_tiktok}}
+                        <p><strong>TikTok:</strong> {{bride_tiktok}}</p>
+                        {{/if}}
+                    </div>
+                </div>
+
+                <!-- Groom Information -->
+                <div class="groom-info">
+                    <h3 style="color: #2196f3; border-bottom: 2px solid #2196f3; padding-bottom: 5px;">Pengantin Pria</h3>
+
+                    <!-- Groom Photo -->
+                    {{#if groom_photo}}
+                    <div style="text-align: center; margin-bottom: 20px;">
+                        <img src="{{groom_photo}}" alt="Foto {{groom_nickname}}" style="width: 200px; height: 200px; object-fit: cover; border-radius: 50%; border: 4px solid #2196f3; box-shadow: 0 4px 15px rgba(33, 150, 243, 0.3);" />
+                    </div>
+                    {{/if}}
+
+                    <div style="margin-left: 20px;">
+                        <p><strong>Nama Panggilan:</strong> {{groom_nickname}}</p>
+                        <p><strong>Nama Lengkap:</strong> {{groom_full_name}}</p>
+                        <p><strong>Nama Orangtua:</strong> {{groom_parents}}</p>
+                        {{#if groom_instagram}}
+                        <p><strong>Instagram:</strong> {{groom_instagram}}</p>
+                        {{/if}}
+                        {{#if groom_facebook}}
+                        <p><strong>Facebook:</strong> {{groom_facebook}}</p>
+                        {{/if}}
+                        {{#if groom_tiktok}}
+                        <p><strong>TikTok:</strong> {{groom_tiktok}}</p>
+                        {{/if}}
+                    </div>
+                </div>
+            </div>
+
+            <!-- Event Information -->
+            {{#if events}}
+            <div class="events-section" style="margin: 20px 0; padding: 20px; background: #f0f8ff; border-radius: 10px;">
+                <h2 style="text-align: center; color: #333; margin-bottom: 20px;">Jadwal Acara</h2>
+                {{#each events}}
+                <div class="event-item {{#if this.is_main_event}}main-event{{/if}}" style="margin-bottom: 20px; padding: 15px; background: white; border-radius: 8px; border-left: 4px solid #4CAF50;">
+                    <h3 class="event-title {{#if this.is_main_event}}main-event-title{{/if}}" style="margin-bottom: 10px;">
+                        {{this.title}}
+                        {{#if this.is_main_event}}
+                        <span style="font-size: 0.8rem; background: #FFD700; color: #333; padding: 2px 8px; border-radius: 10px; margin-left: 10px;">⭐ Acara Utama</span>
+                        {{/if}}
+                    </h3>
+                    <div style="margin-bottom: 10px;">
+                        <p><strong>📅 Tanggal:</strong> {{this.event_date_display}}</p>
+                        <p><strong>🕐 Waktu:</strong> {{this.time_display}}</p>
+                    </div>
+                    {{#if this.address}}
+                    <p><strong>📍 Lokasi:</strong> {{this.address}}</p>
+                    {{/if}}
+                    {{#if this.google_maps_url}}
+                    <p><strong>🗺️ Maps:</strong> <a href="{{this.google_maps_url}}" target="_blank" style="color: #2196F3;">Lihat di Google Maps</a></p>
+                    {{/if}}
+                </div>
+                {{/each}}
+            </div>
+            {{/if}}
+
+            <!-- Gallery Section -->
+            {{#if gallery}}
+            <div class="gallery-section" style="margin: 20px 0; padding: 20px; background: #fafafa; border-radius: 10px;">
+                <h2 style="text-align: center; color: #333; margin-bottom: 20px;">{{customization.gallery_title "Gallery Foto"}}</h2>
+
+                {{#if gallery.photos}}
+                <div class="photo-gallery">
+                    <h3 style="color: #666; margin-bottom: 15px;">Foto</h3>
+                    <div class="masonry-grid">
+                        {{#each gallery.photos}}
+                        <div class="masonry-item">
+                            <img src="{{this.url}}" alt="Gallery photo" class="gallery-image" data-src="{{this.url}}" data-title="{{this.title}}" data-index="{{@index}}" style="width: 100%; height: auto; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); cursor: pointer; transition: transform 0.2s ease;" onmouseover="this.style.transform='scale(1.02)'" onmouseout="this.style.transform='scale(1)'" />
+                        </div>
+                        {{/each}}
+                    </div>
+                </div>
+                {{/if}}
+
+                {{#if gallery.videos}}
+                <div class="video-gallery" style="margin-top: 30px;">
+                    <h3 style="color: #666; margin-bottom: 15px;">Video</h3>
+                    <div class="video-grid">
+                        {{#each gallery.videos}}
+                        <div class="video-item" style="margin-bottom: 20px;">
+                            <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 8px; cursor: pointer;" onclick="openVideoLightbox('{{this.url}}')">
+                                <iframe
+                                    src="{{this.url}}"
+                                    style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none; pointer-events: none;"
+                                    allowfullscreen
+                                    title="Gallery video"
+                                ></iframe>
+                                <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background: rgba(0,0,0,0.7); color: white; padding: 15px; border-radius: 50%; font-size: 20px;">
+                                    ▶️
+                                </div>
+                            </div>
+                        </div>
+                        {{/each}}
+                    </div>
+                </div>
+                {{/if}}
+            </div>
+            {{/if}}
+
+            <!-- Love Story Section -->
+            {{#if love_story}}
+            <div class="love-story-section" style="margin: 20px 0; padding: 20px; background: #fff5f5; border-radius: 10px;">
+                <h2 style="text-align: center; color: #333; margin-bottom: 20px;">{{customization.love_story_title "Cerita Cinta Kami"}}</h2>
+
+                <!-- Love Story Image -->
+                {{#if love_story.image}}
+                <div style="text-align: center; margin-bottom: 30px;">
+                    <img src="{{love_story.image}}" alt="Cerita Cinta"
+                         style="max-width: 100%; height: auto; max-height: 400px; width: auto;
+                                border-radius: 15px; box-shadow: 0 8px 25px rgba(233, 30, 99, 0.3);
+                                object-fit: cover;" />
+                </div>
+                {{/if}}
+
+                <!-- Paragraph Mode -->
+                {{#eq love_story.mode "paragraph"}}
+                <div class="love-story-content" style="line-height: 1.8; color: #555; font-style: italic; text-align: center; max-width: 800px; margin: 0 auto;">
+                    {{love_story.content}}
+                </div>
+                {{/eq}}
+
+                <!-- Timeline Mode -->
+                {{#eq love_story.mode "timeline"}}
+                <div class="love-story-timeline" style="max-width: 800px; margin: 0 auto;">
+                    {{#each love_story.content}}
+                    <div class="timeline-item" style="margin-bottom: 30px; padding: 20px; background: white; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+                        {{#if this.date}}
+                        <div class="timeline-date" style="font-size: 14px; color: #e91e63; font-weight: bold; margin-bottom: 10px;">
+                            📅 {{this.date}}
+                        </div>
+                        {{/if}}
+
+                        <div class="timeline-title" style="margin-bottom: 15px;">
+                            <h3 style="color: #333; font-size: 18px;">
+                                {{this.title}}
+                            </h3>
+                        </div>
+
+                        <div class="timeline-content" style="line-height: 1.7; color: #555;">
+                            {{this.story}}
+                        </div>
+                    </div>
+                    {{/each}}
+                </div>
+                {{/if}}
+            </div>
+            {{/if}}
+
+            <!-- Gift Box Section -->
+            {{#if gift_box}}
+            <div class="gift-box-section" style="margin: 20px 0; padding: 20px; background: #f0f8ff; border-radius: 10px;">
+                <h2 style="text-align: center; color: #333; margin-bottom: 20px;">Gift Box 💝</h2>
+
+                {{#if gift_box.bankAccounts}}
+                <div class="bank-accounts" style="margin-bottom: 30px;">
+                    <h3 style="color: #666; margin-bottom: 15px; text-align: center;">💳 Transfer ke Rekening</h3>
+                    <div class="bank-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 15px;">
+                        {{#each gift_box.bankAccounts}}
+                        <div class="bank-card" style="background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+                            <div class="bank-header" style="display: flex; align-items: center; gap: 12px; margin-bottom: 15px;">
+                                {{#if this.logo_url}}
+                                <img src="{{this.logo_url}}" alt="{{this.bankName}} logo" style="width: 40px; height: 40px; object-fit: contain; border-radius: 6px;" />
+                                {{else}}
+                                <div style="width: 40px; height: 40px; background: #f0f0f0; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 18px;">🏦</div>
+                                {{/if}}
+                                <div class="bank-name" style="font-size: 16px; font-weight: bold; color: #333;">
+                                    {{this.bankName}}
+                                </div>
+                            </div>
+                            <div class="account-number" style="font-size: 18px; font-weight: bold; color: #2196F3; margin-bottom: 10px; font-family: monospace;">
+                                {{this.accountNumber}}
+                            </div>
+                            <div class="account-holder" style="font-size: 14px; color: #666;">
+                                a.n. {{this.accountHolder}}
+                            </div>
+                        </div>
+                        {{/each}}
+                    </div>
+                </div>
+                {{/if}}
+
+                {{#if gift_box.addresses}}
+                <div class="addresses">
+                    <h3 style="color: #666; margin-bottom: 15px; text-align: center;">📦 Kirim Kado ke Alamat</h3>
+                    <div class="address-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 15px;">
+                        {{#each gift_box.addresses}}
+                        <div class="address-card" style="background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+                            <div class="recipient-name" style="font-size: 16px; font-weight: bold; color: #333; margin-bottom: 10px;">
+                                👤 {{this.name}}
+                            </div>
+                            <div class="address-content" style="line-height: 1.6; color: #555; margin-bottom: 10px;">
+                                📍 {{this.address}}
+                            </div>
+                            {{#if this.phone}}
+                            <div class="phone-number" style="font-size: 14px; color: #666;">
+                                📞 {{this.phone}}
+                            </div>
+                            {{/if}}
+                        </div>
+                        {{/each}}
+                    </div>
+                </div>
+                {{/if}}
+            </div>
+            {{/if}}
+
+
+            <!-- Simple Backsound Toggle -->
+            {{#if backsound}}
+            <audio id="backsound-audio" autoplay loop style="display: none;">
+                    <source src="{{backsound}}" type="audio/mpeg">
+                </audio>
+
+            {{/if}}
+
+            <!-- Live Streaming Section -->
+            {{#if live_streaming.platforms}}
+            <div class="live-streaming-section" style="margin: 40px 0; padding: 30px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 15px; color: white;">
+                <div class="container" style="max-width: 1200px; margin: 0 auto;">
+                    <h2 style="text-align: center; font-size: 28px; font-weight: bold; margin-bottom: 10px; color: white;">
+                        📺 Live Streaming
+                    </h2>
+                    <p style="text-align: center; font-size: 16px; margin-bottom: 30px; opacity: 0.9;">
+                        Saksikan acara pernikahan kami secara langsung
+                    </p>
+
+                    <div class="streaming-platforms" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px;">
+                        {{#each live_streaming.platforms}}
+                        <div class="streaming-card" style="background: rgba(255,255,255,0.1); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.2); border-radius: 12px; padding: 25px; text-align: center;">
+                            <div class="platform-header" style="display: flex; align-items: center; justify-content: center; gap: 12px; margin-bottom: 20px;">
+                                {{#if this.logoUrl}}
+                                <img src="{{this.logoUrl}}" alt="{{this.platformName}} logo" style="width: 40px; height: 40px; object-fit: contain; border-radius: 8px;" />
+                                {{else}}
+                                <div style="width: 40px; height: 40px; background: rgba(255,255,255,0.2); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 20px;">📺</div>
+                                {{/if}}
+                                <div class="platform-name" style="font-size: 18px; font-weight: bold;">
+                                    {{this.platformName}}
+                                </div>
+                            </div>
+
+                            <a href="{{this.streamingUrl}}" target="_blank" rel="noopener noreferrer" style="display: inline-block; background: #ff6b6b; color: white; text-decoration: none; padding: 12px 24px; border-radius: 25px; font-weight: bold; transition: all 0.3s ease; box-shadow: 0 4px 15px rgba(255,107,107,0.3);">
+                                🔴 Tonton Live
+                            </a>
+
+                            <div class="streaming-url" style="margin-top: 15px; font-size: 12px; opacity: 0.8; word-break: break-all;">
+                                {{this.streamingUrl}}
+                            </div>
+                        </div>
+                        {{/each}}
+                    </div>
+
+                    <div class="streaming-note" style="text-align: center; margin-top: 30px; padding: 20px; background: rgba(255,255,255,0.1); border-radius: 10px; font-style: italic;">
+                        💡 Pastikan Anda memiliki koneksi internet yang stabil untuk menonton live streaming
+                    </div>
+                </div>
+            </div>
+            {{/if}}
+
+            <!-- Closing Message -->
+            {{#if customization.closing_message}}
+            <div class="closing-message" style="margin: 30px 0; padding: 25px; background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%); border-radius: 15px; text-align: center;">
+                <p style="font-size: 1.1rem; line-height: 1.6; margin: 0; color: #333; font-style: italic;">
+                    {{customization.closing_message}}
+                </p>
+            </div>
+            {{/if}}
+
+            <!-- RSVP Section -->
+            <div class="rsvp-section" style="margin: 40px 0; padding: 30px; background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%); border-radius: 15px;">
+                <div class="container" style="max-width: 1200px; margin: 0 auto;">
+                    <h2 style="text-align: center; font-size: 28px; font-weight: bold; margin-bottom: 10px; color: #333;">
+                        📝 RSVP - Konfirmasi Kehadiran
+                    </h2>
+                    <p style="text-align: center; font-size: 16px; margin-bottom: 30px; color: #666;">
+                        Tolong konfirmasi kehadiran Anda dan berikan informasi tamu yang akan datang
+                    </p>
+
+                    <!-- RSVP Form -->
+                    <div class="rsvp-form" style="background: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.1); margin-bottom: 30px;">
+                        <form id="rsvp-form" data-invitation-id="{{invitation_id}}" style="display: grid; grid-template-columns: 1fr; gap: 20px;">
+                            <!-- Guest Information -->
+                            <div class="form-section">
+                                <h3 style="font-size: 18px; font-weight: bold; margin-bottom: 15px; color: #333;">👤 Informasi Tamu</h3>
+                                    <div class="form-group">
+                                        <label for="rsvp-guest-name" style="display: block; font-weight: bold; margin-bottom: 5px; color: #333;">
+                                            Nama Lengkap *
+                                        </label>
+                                        <input
+                                            type="text"
+                                            id="rsvp-guest-name"
+                                            name="guest_name"
+                                            required
+                                            placeholder="Masukkan nama lengkap Anda"
+                                        value="{{guest.name}}"
+                                            style="width: 100%; padding: 12px; border: 2px solid #e1e5e9; border-radius: 8px; font-size: 14px; transition: border-color 0.3s ease;"
+                                        />
+                                </div>
+                            </div>
+
+                            <!-- Attendance Status -->
+                            <div class="form-section">
+                                <h3 style="font-size: 18px; font-weight: bold; margin-bottom: 15px; color: #333;">✅ Status Kehadiran</h3>
+                                <div class="form-group">
+                                    <label for="rsvp-attendance-status" style="display: block; font-weight: bold; margin-bottom: 5px; color: #333;">
+                                        Pilih Status Kehadiran *
+                                    </label>
+                                    <select
+                                        id="rsvp-attendance-status"
+                                        name="attendance_status"
+                                        required
+                                        style="width: 100%; padding: 12px; border: 2px solid #e1e5e9; border-radius: 8px; font-size: 14px; transition: all 0.3s ease; background: white; cursor: pointer; appearance: none; background-image: url('data:image/svg+xml;charset=US-ASCII,%3csvg xmlns%3d%22http%3a//www.w3.org/2000/svg%22 width%3d%22292.4%22 height%3d%22292.4%22%3e%3cpath fill%3d%22%23667eea%22 d%3d%22m287 69.4a17.6 17.6 0 0 0-13-5.4h-46.8a17.6 17.6 0 0 0 0 35.2h17.8l-128 128a17.6 17.6 0 0 0 24.8 24.8l128-128v17.8a17.6 17.6 0 0 0 35.2 0v-46.8a17.6 17.6 0 0 0-5.4-13z%22/%3e%3c/svg%3e'); background-repeat: no-repeat; background-position: right 12px center; background-size: 12px; padding-right: 40px;"
+                                        onmouseover="this.style.borderColor='#667eea'; this.style.boxShadow='0 0 0 3px rgba(102,126,234,0.1)'"
+                                        onmouseout="this.style.borderColor='#e1e5e9'; this.style.boxShadow='none'"
+                                        onfocus="this.style.borderColor='#667eea'; this.style.boxShadow='0 0 0 3px rgba(102,126,234,0.1)'"
+                                        onblur="this.style.borderColor='#e1e5e9'; this.style.boxShadow='none'"
+                                    >
+                                        <option value="" disabled selected>Pilih status kehadiran Anda</option>
+                                        <option value="confirmed">✅ Akan Hadir - Saya akan datang</option>
+                                        <option value="declined">❌ Tidak Bisa Hadir - Maaf tidak bisa datang</option>
+                                        <option value="pending">⏳ Masih Memikirkan - Belum bisa memutuskan</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <!-- Number of Guests (only show if confirmed) -->
+                            <div class="form-section" id="guests-section" style="display: none;">
+                                <h3 style="font-size: 18px; font-weight: bold; margin-bottom: 15px; color: #333;">👥 Jumlah Tamu</h3>
+                                <div class="form-group">
+                                    <label for="rsvp-number-guests" style="display: block; font-weight: bold; margin-bottom: 5px; color: #333;">
+                                        Berapa orang yang akan datang? (termasuk Anda)
+                                    </label>
+                                    <select
+                                        id="rsvp-number-guests"
+                                        name="number_of_guests"
+                                        style="width: 100%; padding: 12px; border: 2px solid #e1e5e9; border-radius: 8px; font-size: 14px; transition: border-color 0.3s ease;"
+                                    >
+                                        <option value="1">1 orang (hanya saya)</option>
+                                        <option value="2">2 orang</option>
+                                        <option value="3">3 orang</option>
+                                        <option value="4">4 orang</option>
+                                        <option value="5">5 orang</option>
+                                        <option value="6">6 orang</option>
+                                        <option value="7">7 orang</option>
+                                        <option value="8">8 orang</option>
+                                        <option value="9">9 orang</option>
+                                        <option value="10">10 orang</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <!-- Message -->
+                            <div class="form-section">
+                                <h3 style="font-size: 18px; font-weight: bold; margin-bottom: 15px; color: #333;">💝 Pesan & Ucapan</h3>
+                                <div class="form-group">
+                                    <label for="rsvp-message" style="display: block; font-weight: bold; margin-bottom: 5px; color: #333;">
+                                        Pesan untuk Mempelai (Opsional)
+                                    </label>
+                                    <textarea
+                                        id="rsvp-message"
+                                        name="message"
+                                        rows="4"
+                                        placeholder="Tuliskan doa, ucapan, atau pesan khusus untuk mempelai..."
+                                        style="width: 100%; padding: 12px; border: 2px solid #e1e5e9; border-radius: 8px; font-size: 14px; resize: vertical; transition: border-color 0.3s ease; pointer-events: auto; z-index: 1;"
+                                        autocomplete="off"
+                                        spellcheck="true"
+                                    ></textarea>
+                                </div>
+                            </div>
+
+                            <!-- Submit Button -->
+                            <div class="form-actions" style="text-align: center;">
+                                <button
+                                    type="submit"
+                                    style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border: none; padding: 15px 40px; border-radius: 25px; font-weight: bold; font-size: 16px; cursor: pointer; transition: transform 0.2s ease; box-shadow: 0 4px 15px rgba(102,126,234,0.3);"
+                                    onmouseover="this.style.transform='translateY(-2px)'"
+                                    onmouseout="this.style.transform='translateY(0)'"
+                                >
+                                    📤 Kirim RSVP
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Wishes List Section (Alternative: use {{wishes-list}} placeholder) -->
+                    <div class="wishes-list-section" style="margin-top: 40px;">
+                        <h2 style="text-align: center; font-size: 24px; font-weight: bold; margin-bottom: 10px; color: #333;">
+                            💝 Ucapan dari Tamu Undangan
+                        </h2>
+                        <p style="text-align: center; color: #666; font-size: 14px; margin-bottom: 20px;">📅 Diurutkan berdasarkan yang terbaru</p>
+
+                        <!-- Wishes Container -->
+                        <div id="wishes-container" style="margin-top: 20px;">
+                            <!-- Loading State -->
+                            <div id="loading-wishes" style="text-align: center; padding: 40px; color: #666;">
+                                🔄 Memuat ucapan...
+                            </div>
+
+                            <!-- No Wishes State -->
+                            <div id="no-wishes" style="display: none; text-align: center; padding: 40px; color: #666;">
+                                Belum ada ucapan yang dikirim. Jadilah yang pertama! 💌
+                            </div>
+
+                            <!-- Error State -->
+                            <div id="error-wishes" style="display: none; text-align: center; padding: 40px;">
+                                <div style="color: #e74c3c;">
+                                    ❌ Gagal memuat ucapan
+                                    <br>
+                                    <button id="retry-wishes-btn" style="margin-top: 10px; padding: 8px 16px; background: #3498db; color: white; border: none; border-radius: 5px; cursor: pointer;">
+                                        🔄 Coba Lagi
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Wishes List Container -->
+                            <div id="wishes-list" style="display: none; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px;">
+                                <!-- Wishes will be injected here as individual wish-item elements -->
+                            </div>
+
+                            <!-- Wish Template (hidden, used for cloning) -->
+                            <template id="wish-template">
+                                <div class="wish-item" style="background: white; padding: 20px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); border-left: 4px solid #667eea;">
+                                    <div class="wish-header" style="display: flex; align-items: center; gap: 12px; margin-bottom: 15px;">
+                                        <div class="wish-avatar" style="width: 40px; height: 40px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold;">
+                                            <!-- Avatar initial will be injected here -->
+                                        </div>
+                                        <div class="wish-info" style="flex: 1;">
+                                            <div class="wish-name" style="font-weight: bold; color: #333;">
+                                                <!-- Guest name will be injected here -->
+                                            </div>
+                                            <div class="wish-meta" style="font-size: 12px; color: #666; display: flex; align-items: center; gap: 4px;">
+                                                <span class="wish-time-icon">🕐</span>
+                                                <span class="wish-time"><!-- Human readable time will be injected here --></span>
+                                                <span class="wish-edited" style="color: #888; font-size: 10px; display: none;">(diedit)</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="wish-message" style="color: #555; line-height: 1.6; font-style: italic;">
+                                        <!-- Wish message will be injected here -->
+                                    </div>
+                                </div>
+                            </template>
+                        </div>
+
+                    </div>
+                </div>
+
+
+                </div>
+            </div>
+
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Centralized Lightbox Modal -->
+    {{lightbox-modal}}
+
+    <!-- Centralized Backsound Player -->
+    {{backsound-player}}
+
+</div>
+</body>
+</html>

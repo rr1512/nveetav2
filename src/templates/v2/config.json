@@ -1,0 +1,156 @@
+{
+    "name": "Classic Wedding",
+    "description": "Template klasik untuk undangan pernikahan dengan desain elegan",
+    "thumbnail": "/templates/classic-wedding/thumbnail.jpg",
+    "category": "wedding",
+    "customization": {
+      "images": [
+        {
+          "key": "header_background",
+          "label": "Background Header",
+          "description": "Gambar latar belakang untuk header undangan",
+          "required": true
+        },
+        {
+          "key": "decorative_flower",
+          "label": "Bunga Dekoratif",
+          "description": "Gambar bunga hiasan untuk mempercantik undangan",
+          "required": false
+        },
+  
+        {
+          "key": "background_ungger",
+          "label": "Background Ungger",
+          "default": "https://via.placeholder.com/150",
+          "description": "Gambar ungger hiasan untuk mempercantik undangan",
+          "required": false
+        }
+      ],
+      "quotes": [
+        {
+          "key": "opening_message",
+          "label": "Kata Pembuka",
+          "description": "Pesan pembuka untuk undangan (contoh: Assalamu'alaikum, Dengan memohon rahmat dan ridho Allah SWT...)",
+          "type": "textarea",
+          "required": false,
+          "default": "Assalamu'alaikum warahmatullahi wabarakatuh"
+        },
+        {
+          "key": "closing_message",
+          "label": "Kata Penutup",
+          "description": "Pesan penutup untuk undangan (contoh: Merupakan suatu kehormatan dan kebahagiaan bagi kami...)",
+          "type": "textarea",
+          "required": false,
+          "default": "Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu kepada kedua mempelai."
+        }
+      ],
+      "static_texts": [
+        {
+          "key": "bride_groom_title",
+          "label": "Judul Detail Mempelai",
+          "description": "Judul untuk section detail mempelai",
+          "type": "text",
+          "required": false,
+          "default": "Detail Mempelai"
+        },
+        {
+          "key": "gallery_title",
+          "label": "Judul Gallery",
+          "description": "Judul untuk section gallery foto",
+          "type": "text",
+          "required": false,
+          "default": "Gallery Foto"
+        },
+        {
+          "key": "love_story_title",
+          "label": "Judul Love Story",
+          "description": "Judul untuk section cerita cinta",
+          "type": "text",
+          "required": false,
+          "default": "Cerita Cinta Kami"
+        }
+      ]
+    },
+    "fields": [
+      {
+        "key": "bride_nickname",
+        "label": "Nama Panggilan Wanita",
+        "type": "text",
+        "required": true
+      },
+      {
+        "key": "groom_nickname",
+        "label": "Nama Panggilan Pria",
+        "type": "text",
+        "required": true
+      },
+      {
+        "key": "bride_full_name",
+        "label": "Nama Lengkap Wanita",
+        "type": "text",
+        "required": true
+      },
+      {
+        "key": "groom_full_name",
+        "label": "Nama Lengkap Pria",
+        "type": "text",
+        "required": true
+      },
+      {
+        "key": "bride_parents",
+        "label": "Nama Orangtua Wanita",
+        "type": "textarea",
+        "required": false
+      },
+      {
+        "key": "groom_parents",
+        "label": "Nama Orangtua Pria",
+        "type": "textarea",
+        "required": false
+      },
+      {
+        "key": "bride_instagram",
+        "label": "Instagram Wanita",
+        "type": "text",
+        "required": false
+      },
+      {
+        "key": "bride_facebook",
+        "label": "Facebook Wanita",
+        "type": "text",
+        "required": false
+      },
+      {
+        "key": "bride_tiktok",
+        "label": "TikTok Wanita",
+        "type": "text",
+        "required": false
+      },
+      {
+        "key": "groom_instagram",
+        "label": "Instagram Pria",
+        "type": "text",
+        "required": false
+      },
+      {
+        "key": "groom_facebook",
+        "label": "Facebook Pria",
+        "type": "text",
+        "required": false
+      },
+      {
+        "key": "groom_tiktok",
+        "label": "TikTok Pria",
+        "type": "text",
+        "required": false
+      },
+      {
+        "key": "event_timezone",
+        "label": "Zona Waktu",
+        "type": "select",
+        "options": ["WIB", "WITA", "WIT"],
+        "default": "WIB",
+        "required": true
+      }
+    ]
+  }

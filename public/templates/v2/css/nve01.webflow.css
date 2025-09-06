@@ -1,0 +1,338 @@
+.w-layout-layout {
+  grid-row-gap: 20px;
+  grid-column-gap: 20px;
+  grid-auto-columns: 1fr;
+  justify-content: center;
+  padding: 20px;
+}
+
+.w-layout-cell {
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  display: flex;
+}
+
+.utility-page-wrap {
+  justify-content: center;
+  align-items: center;
+  width: 100vw;
+  max-width: 100%;
+  height: 100vh;
+  max-height: 100%;
+  display: flex;
+}
+
+.utility-page-content {
+  text-align: center;
+  flex-direction: column;
+  width: 260px;
+  display: flex;
+}
+
+.utility-page-form {
+  flex-direction: column;
+  align-items: stretch;
+  display: flex;
+}
+
+.quick-stack {
+  width: 100vw;
+  height: 100vh;
+  padding: 0;
+}
+
+.quick-stack-2 {
+  grid-column-gap: 0px;
+  grid-row-gap: 0px;
+  padding: 0;
+}
+
+.container {
+  background-color: #8d4949;
+  border: 1px solid #cf0000;
+  justify-content: center;
+  align-items: flex-end;
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  position: sticky;
+}
+
+.cell {
+  grid-column-gap: 0px;
+  grid-row-gap: 0px;
+  background-color: gray;
+  flex-flow: row;
+  grid-template-rows: auto auto;
+  grid-template-columns: 1fr 1fr;
+  grid-auto-columns: 1fr;
+  justify-content: flex-end;
+  align-items: flex-start;
+  display: block;
+}
+
+.box-nv {
+  background-color: #944949;
+  width: 100%;
+  height: 400px;
+}
+
+.text-block {
+  mix-blend-mode: normal;
+}
+
+.container-2 {
+  grid-column-gap: 16px;
+  grid-row-gap: 16px;
+  background-color: #cc2121;
+  grid-template-rows: auto auto;
+  grid-template-columns: 1fr 1fr;
+  grid-auto-columns: 1fr;
+  justify-content: center;
+  align-items: flex-start;
+  width: 100%;
+  height: 100vh;
+  margin-left: 0;
+  margin-right: 0;
+  padding-top: 0;
+  display: block;
+  position: fixed;
+  overflow: hidden;
+}
+
+.div-block {
+  grid-column-gap: 16px;
+  grid-row-gap: 16px;
+  grid-template-rows: auto auto;
+  grid-template-columns: 1fr 1fr;
+  grid-auto-columns: 1fr;
+  width: 100%;
+  height: 200px;
+  display: block;
+  position: fixed;
+}
+
+.cell-2 {
+  display: block;
+  position: fixed;
+}
+
+.section {
+  background-color: #8a2525;
+  width: 100%;
+  height: 300px;
+  position: fixed;
+  overflow: visible;
+}
+
+.flex-block {
+  background-color: #000;
+  flex: 0 auto;
+  align-self: stretch;
+  width: 100%;
+  height: 100%;
+  display: block;
+  position: fixed;
+  top: 0;
+}
+
+.cell-3 {
+  height: 100svh;
+}
+
+.cell-4 {
+  background-color: #1b1717;
+}
+
+.section-2 {
+  background-color: #af3d3d;
+  flex: 0 auto;
+  justify-content: center;
+  align-self: stretch;
+  align-items: center;
+  height: 500px;
+  display: flex;
+}
+
+.quick-stack-3 {
+  grid-column-gap: 0px;
+  grid-row-gap: 0px;
+  padding: 0;
+}
+
+.leftcolumn {
+  justify-content: flex-start;
+  align-items: center;
+  width: 65%;
+  height: 100vh;
+  position: fixed;
+}
+
+.rightcolumn {
+  justify-content: flex-end;
+  align-items: center;
+  width: 35%;
+  height: 100vh;
+  display: flex;
+}
+
+.section-3 {
+  z-index: 0;
+  background-image: url('https://d3e54v103j8qbb.cloudfront.net/img/background-image.svg');
+  background-position: 0 0;
+  background-size: auto;
+  width: 100%;
+  height: 100vh;
+  position: sticky;
+  inset: 0;
+}
+
+.section-4 {
+  justify-content: center;
+  align-self: stretch;
+  align-items: center;
+  height: 400px;
+  display: flex;
+}
+
+.quick-stack-4 {
+  grid-column-gap: 0px;
+  grid-row-gap: 0px;
+  padding: 0;
+}
+
+.cell-6 {
+  background-color: #fff;
+  justify-content: flex-start;
+  align-items: center;
+}
+
+.header-nv {
+  flex: 0 auto;
+  justify-content: center;
+  align-self: auto;
+  align-items: center;
+  width: 100%;
+  height: 100svh;
+  display: flex;
+}
+
+.header-nv.popup-nv {
+  background-image: url('../images/IMG-20250123-WA0004.jpg');
+  background-position: 50%;
+  background-size: cover;
+}
+
+.box-nv-main {
+  flex-flow: column;
+  justify-content: center;
+  align-items: flex-start;
+  width: 100%;
+  height: auto;
+  min-height: 500px;
+  padding: 40px 20px;
+  display: flex;
+}
+
+.box-nv-main.header-popup {
+  background-image: url('../images/IMG-20250123-WA0004.jpg');
+  background-position: 50%;
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-attachment: scroll;
+  height: 100vh;
+}
+
+.image {
+  width: 100%;
+}
+
+@media screen and (max-width: 767px) {
+  .cell-5 {
+    display: none;
+  }
+}
+
+@media screen and (max-width: 479px) {
+  .section-4 {
+    width: 100%;
+  }
+
+  .cell-5 {
+    display: none;
+  }
+
+  .cell-6 {
+    flex-flow: column;
+    justify-content: center;
+    align-items: center;
+    margin-left: auto;
+    margin-right: auto;
+    padding-right: 0;
+    display: flex;
+  }
+
+  .header-nv {
+    width: 100%;
+  }
+
+  .box-nv-main {
+    grid-column-gap: 0px;
+    grid-row-gap: 0px;
+    flex-flow: column;
+    grid-template-rows: auto auto;
+    grid-template-columns: 1fr 1fr;
+    grid-auto-columns: 1fr;
+    justify-content: center;
+    align-items: flex-start;
+    width: 100vw;
+    height: 500px;
+    padding-left: 20px;
+    padding-right: 20px;
+    display: flex;
+  }
+
+  .box-nv-main.header-popup {
+    justify-content: center;
+    align-items: center;
+  }
+
+  .heading {
+    font-family: Great Vibes, cursive;
+  }
+}
+
+#w-node-_2893e474-0841-cfba-353e-17ebece3a5ff-96c940e2 {
+  grid-template-rows: auto;
+  grid-template-columns: 2.25fr .95fr;
+}
+
+@media screen and (max-width: 767px) {
+  #w-node-_2893e474-0841-cfba-353e-17ebece3a5ff-96c940e2 {
+    grid-template-rows: auto;
+    grid-template-columns: 2.25fr;
+  }
+
+  #w-node-_2893e474-0841-cfba-353e-17ebece3a600-96c940e2 {
+    grid-area: span 1 / span 1 / span 1 / span 1;
+  }
+}
+
+@media screen and (max-width: 479px) {
+  #w-node-_2893e474-0841-cfba-353e-17ebece3a5ff-96c940e2 {
+    grid-template-rows: auto;
+    grid-template-columns: minmax(200px, 5.5fr);
+    display: grid;
+  }
+
+  #w-node-_2893e474-0841-cfba-353e-17ebece3a600-96c940e2 {
+    grid-area: span 1 / span 1 / span 1 / span 1;
+  }
+
+  #w-node-_2893e474-0841-cfba-353e-17ebece3a601-96c940e2 {
+    order: 0;
+  }
+}
+
+

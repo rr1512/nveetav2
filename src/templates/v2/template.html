@@ -1,0 +1,83 @@
+<!DOCTYPE html><!--  This site was created in Webflow. https://webflow.com  --><!--  Last Published: Fri Sep 05 2025 11:33:15 GMT+0000 (Coordinated Universal Time)  -->
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Nve01</title>
+  <meta content="width=device-width, initial-scale=1" name="viewport">
+  <meta content="Webflow" name="generator">
+  <link href="/templates/v2/css/normalize.css" rel="stylesheet" type="text/css">
+  <link href="/templates/v2/css/webflow.css" rel="stylesheet" type="text/css">
+  <link href="/templates/v2/css/nve01.webflow.css" rel="stylesheet" type="text/css">
+  <script src="/assets/js/countdown.js"></script>
+  <script src="/assets/js/gallery.js"></script>
+  <script src="/assets/js/lightbox.js"></script>
+  <script src="/assets/js/rsvp.js"></script>
+  <script src="/assets/js/backsound.js"></script>
+  <!-- RSVP and Wishes JavaScript will be loaded automatically -->
+ 
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin="anonymous">
+  <script src="https://ajax.googleapis.com/ajax/libs/webfont/1.6.26/webfont.js" type="text/javascript"></script>
+
+</head>
+<body>
+  <div id="w-node-_2893e474-0841-cfba-353e-17ebece3a5ff-96c940e2" class="w-layout-layout quick-stack-4 wf-layout-layout">
+    <div id="w-node-_2893e474-0841-cfba-353e-17ebece3a600-96c940e2" class="w-layout-cell cell-5">
+      <section class="section-3"></section>
+    </div>
+    <div class="w-layout-cell cell-6">
+      <div data-image="background-popup" id="open-invitation" style="background-image: url({{customization.header_background}});" class="box-nv-main header-popup">
+        <div>Kepada yth <b>{{guest.name}}</b></div>
+        <button id="open-invitation-button">Buka Undangan</button>
+      </div>
+
+      <div class="invitation-content" id="invitation-content" style="display: none;">
+        <div class="box-nv-main">
+        <div>The Wedding of</div>
+        <h1 class="heading">Romeo &amp; Juliet</h1>
+        <div>{{main_event.date_display}}</div>
+        <div>Tanpa mengurangi rasa hormat, kami mengundang Bapak/Ibu/Saudara/I agar sudi kirnya meringankan langkah untuk menghadiri serta memberikan doa restu pada acara pernikahan kami :</div><img src="https://d3e54v103j8qbb.cloudfront.net/plugins/Basic/assets/placeholder.60f9b1840c.svg" loading="lazy" alt="" class="image">
+      </div>
+
+
+
+              <span data-countdown-days style="display: block;">00</span>
+           
+              <span data-countdown-hours style="display: block;">00</span>
+            
+              <span data-countdown-minutes style="display: block;">00</span>
+            
+              <span data-countdown-seconds style="display: block;">00</span>
+
+
+      <!-- Countdown Data (Hidden - for JavaScript use) -->
+      {{countdown}}
+      <!-- RSVP Form Section -->
+      {{rsvp-form}}
+
+      <!-- Wishes List Section -->
+      {{wishes-list}}
+
+      <!-- Gallery Foto Section -->
+      {{galleryfoto}}
+
+      <!-- Gallery Video Section -->
+      {{galleryvideo}}
+
+      <!-- Backsound Player -->
+      {{backsound-player}}
+
+        </div>
+      </div>
+    </div>
+
+    
+     
+  </div>
+
+
+  <!-- Centralized Lightbox Modal -->
+  {{lightbox-modal}}
+
+</body>
+</html>
